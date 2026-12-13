@@ -8,6 +8,12 @@ Coldcut 0.5.10 to 0.5.16 were not released on their own in this repository. Thei
 
 Snip (`dfo-snip`) is no longer in this repository or in the `dfo-plugins` marketplace. Its last version here was 0.3.6, and its older entries below stay as they were. If you have it installed, `claude plugin uninstall dfo-snip@dfo-plugins` removes it, together with its data folder (add `--keep-data` to keep that).
 
+## [Coldcut 0.5.18] - 2026-12-13
+
+### Added
+- A plugin icon (`icon.png`, named in `plugin.json`). Nothing else changes: what Coldcut cuts and what the lookup finds are the same as in 0.5.17, and the `lastet` line of the ledger now says 0.5.18.
+- Tried with Claude Code 2.1.345 on macOS.
+
 ## [Coldcut 0.5.17] - 2026-12-13
 
 Includes the changes first made in 0.5.10 to 0.5.16.

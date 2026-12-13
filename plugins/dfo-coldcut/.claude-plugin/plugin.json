@@ -1,7 +1,8 @@
 {
   "name": "dfo-coldcut",
   "displayName": "Coldcut",
-  "version": "0.5.17",
+  "version": "0.5.18",
+  "icon": "./icon.png",
   "engines": { "claude-code": ">=2.1.330" },
   "description": "When a session has sat idle and its cache has expired, Coldcut shortens the conversation before the next message, so it costs less to continue. Runs on your machine without a model call, and cut parts can be looked up again.",
   "author": { "name": "Sebastian Swahn" },

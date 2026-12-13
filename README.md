@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="bilder/coldcut-ikon.png" width="96" alt="Coldcut icon">
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="bilder/cut-banner.svg">
     <source media="(prefers-color-scheme: light)" srcset="bilder/cut-banner-lys.svg">
@@ -105,10 +109,10 @@ Tried from 0.5.17 back to 0.5.9: the data folder was kept, and 0.5.9 cut the ses
 
 ## Pin a version
 
-If you, or your company, want to decide when a new version arrives, add the marketplace at a release instead of at the newest files. Tags exist for 0.5.9 and for every release from 0.5.17 on, named `<plugin id>--v<version>`, for example `dfo-coldcut--v0.5.17`. A tag points to the files of that release. Add `#` and the tag to the marketplace source:
+If you, or your company, want to decide when a new version arrives, add the marketplace at a release instead of at the newest files. Tags exist for 0.5.9 and for every release from 0.5.17 on, named `<plugin id>--v<version>`, for example `dfo-coldcut--v0.5.18`. A tag points to the files of that release. Add `#` and the tag to the marketplace source:
 
 ```
-claude plugin marketplace add Sebastian141592/ColdCut#dfo-coldcut--v0.5.17
+claude plugin marketplace add Sebastian141592/ColdCut#dfo-coldcut--v0.5.18
 ```
 
 Claude Code then reads the marketplace, and so the plugin, as it was at that tag. A marketplace that you add yourself is not updated by itself in the background, so nothing changes until you run an update command.

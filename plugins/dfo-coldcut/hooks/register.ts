@@ -12,7 +12,7 @@ import { er_eget, er_eget_merke, etter_avvist, hinder_varm, les_hale, les_hode_v
 import { OPPSLAG, PROVE, VERKTOY, hindret_av, sok_i_loggen } from './oppslag'
 import { bruk_av, forbruk_rad, hoppet_rad, legg_til, okt_navn, periode_rad, skriv_linje, start_rad, stopp_rad, tall, tom, VEKKES, type Rad, type Ved } from './regnskap'
 
-const VERSJON = '0.5.17'                               // the version of the manifest
+const VERSJON = '0.5.18'                               // the version of the manifest
 const TIKK_MS = 30000
 const HVILER = ['completed', 'failed', 'killed', 'idle']
 const SKIP = { skip: 'coldcut: left as it is' }
