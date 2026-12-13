@@ -226,6 +226,9 @@ def finn(sti, ordene):
 
 
 def main(arg):
+    if arg and arg[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
     ordene = " ".join(arg[1:]).split()
     if not ordene:
         print(__doc__, file=sys.stderr)
