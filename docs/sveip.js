@@ -1,12 +1,12 @@
-// sveip.js – skallet for «Cut» v2 (brief 10-cut.md §4 + tillegg 11-cut-rull.md §2, modul A, UI 20).
-// Loddrett rulling: nettleseren ruller selv. Skallet regner p per seksjon i én rAF-løkke,
-// setter --p på hver <section>, sender panel:inn / panel:ut / panel:fremdrift og
-// animerer [data-inn] (tekstlag) og [data-dybde] (dybde). Ingen bibliotek, ingen nettverkskall.
+// sveip.js – the shell for "Cut" v2.
+// Vertical scrolling: the browser scrolls by itself. The shell works out p per section in one rAF loop,
+// sets --p on each <section>, sends panel:inn / panel:ut / panel:fremdrift and
+// animates [data-inn] (text layers) and [data-dybde] (depth). No library, no network calls.
 
-const LASTES = ['coldcut', 'snip', 'toolshed'];
-const KICKER = { coldcut: '01 · The conversation', snip: '02 · Large tool results', toolshed: '03 · Seldom-used tools' };
-const INN_LENGDE = 0.12; // data-inn="0.08": start ved p = 0,08, ferdig 0,12 senere (11 §2)
-const INN_Y = 16;        // px, tekstlag kommer opp fra 16 px under
+const LASTES = ['coldcut'];
+const KICKER = { coldcut: '01 · The conversation' };
+const INN_LENGDE = 0.12; // data-inn="0.08": starts at p = 0.08, done 0.12 later
+const INN_Y = 16;        // px, text layers rise from 16 px below
 
 const rot = document.documentElement;
 const params = new URLSearchParams(location.search);
@@ -27,20 +27,20 @@ const linjeTopp = document.querySelector('.cut-fremdrift > span');
 const hint = document.querySelector('.cut-hint');
 
 const klem = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const utEase = (t) => 1 - (1 - t) ** 3; // ease-out (kubisk), monoton begge veier
+const utEase = (t) => 1 - (1 - t) ** 3; // ease-out (cubic), monotonic both ways
 const rund = (x) => Math.round(x * 10000) / 10000;
 
-// ---------- tilstand ----------
+// ---------- state ----------
 let klar = false;
 let indeks = 0;
 let vh = innerHeight;
 let dokH = 1;
 let maal = seksjoner.map(() => ({ topp: 0, h: 1 }));
-const p = seksjoner.map(() => -1);          // sist sendte p (fire desimaler)
+const p = seksjoner.map(() => -1);          // last sent p (four decimals)
 const synlig = seksjoner.map(() => false);
 let lag = seksjoner.map(() => []);          // [{ el, inn, dybde, sist }]
 const innhold = seksjoner.map((s) => s.querySelector('.cut-panel__innhold'));
-let overflyt = seksjoner.map(() => 0);      // px scenen er høyere enn skjermen (bare sticky)
+let overflyt = seksjoner.map(() => 0);      // px the scene is taller than the screen (sticky only)
 const glidSist = seksjoner.map(() => '');
 let forrigeY = scrollY;
 let retning = 1;
@@ -52,7 +52,7 @@ const send = (i, navn, ekstra = {}) => {
   }));
 };
 
-// ---------- måling: bare ved resize og når lastingen er ferdig ----------
+// ---------- measuring: only on resize and when loading is done ----------
 function maalAlt() {
   vh = innerHeight;
   const y = scrollY;
@@ -67,7 +67,7 @@ function maalAlt() {
     dybde: el.hasAttribute('data-dybde') ? parseFloat(el.dataset.dybde) || 0 : 0,
     sist: '',
   })));
-  // scener som er høyere enn skjermen (a11y funn 10): innholdet glir fra 0 til −overflyt
+  // scenes taller than the screen: the content slides from 0 to −overflyt
   overflyt = innhold.map((el) => (el && !redusert && getComputedStyle(el).position === 'sticky'
     ? Math.max(0, Math.round(el.offsetHeight - vh)) : 0));
   innhold.forEach((el, i) => { if (el && !overflyt[i] && glidSist[i]) { el.style.transform = ''; glidSist[i] = ''; } });
@@ -79,10 +79,10 @@ function pFor(i, y) {
   const { topp, h } = maal[i];
   const spenn = h - vh;
   if (spenn > 1) return klem((y - topp) / spenn);
-  return klem((y + vh - topp) / Math.max(1, h)); // seksjon med vanlig høyde (install)
+  return klem((y + vh - topp) / Math.max(1, h)); // section with normal height (install)
 }
 
-// ---------- tegning per ramme (bare transform og opacity, pluss --p) ----------
+// ---------- drawing per frame (only transform and opacity, plus --p) ----------
 function tegnLag(i, pi) {
   if (redusert) return;
   for (const l of lag[i]) {
@@ -93,7 +93,7 @@ function tegnLag(i, pi) {
       o = t;
       ty = (1 - t) * INN_Y;
     }
-    if (l.dybde) ty += ((i === 0 ? 0 : 0.5) - pi) * vh * l.dybde * 0.6; // hero starter i ro
+    if (l.dybde) ty += ((i === 0 ? 0 : 0.5) - pi) * vh * l.dybde * 0.6; // hero starts at rest
     const verdi = `${o.toFixed(3)}|${ty.toFixed(2)}`;
     if (verdi === l.sist) continue;
     l.sist = verdi;
@@ -102,7 +102,7 @@ function tegnLag(i, pi) {
   }
 }
 
-// hero: «Cut.» deles langs snittlinjen etter p (høyst 24 px, mindre på smal skjerm)
+// hero: "Cut." is split along the cut line by p (at most 24 px, less on a narrow screen)
 const hero = document.getElementById('hero');
 const snitt = hero.querySelector('.cut-snitt');
 const snittOver = hero.querySelector('.cut-snitt__del--over');
@@ -115,11 +115,11 @@ let snittDy = 10;
 function maalSnitt() {
   const w = snitt.offsetWidth;
   const h = snitt.offsetHeight;
-  const fall = 0.24 * h; // diagonal fra (0, 62) til (100, 38) i prosent av boksen
+  const fall = 0.24 * h; // diagonal from (0, 62) to (100, 38) in percent of the box
   snitt.style.setProperty('--snitt-lengde', `${Math.hypot(w, fall)}px`);
   snittVinkel = `${(-Math.atan2(fall, w) * 180) / Math.PI}deg`;
   snitt.style.setProperty('--snitt-vinkel', snittVinkel);
-  // forskyvning: min(24 px, 4vw, plassen til venstre − 8 px), så C-en aldri går forbi kanten
+  // offset: min(24 px, 4vw, the room to the left − 8 px), so the C never goes past the edge
   const rom = snitt.getBoundingClientRect().left - 8;
   snittDx = Math.max(0, Math.min(24, innerWidth * 0.04, rom));
   snittDy = (snittDx * 10) / 24;
@@ -138,10 +138,10 @@ function tegnHero(pi) {
   snittUnder.style.transform = `translate3d(${(snittDx * del).toFixed(2)}px,${(snittDy * del).toFixed(2)}px,0)`;
 }
 
-// Høy scene: toppen står i ro til p = 0,7, og ved p = 0,9 står bunnen (siste punkt, versjonslinjen)
-// i skjermkanten og blir stående til seksjonen slipper. Kontinuerlig begge veier.
-// Bare transform (11 §5): T = ønsket topp − toppen sticky selv gir. Sticky står på 0 til scenen
-// slipper og følger så rullingen ned til −overflyt ved p = 1, der T er 0 igjen.
+// Tall scene: the top stays still until p = 0.7, and at p = 0.9 the bottom (the last point, the version line)
+// is at the edge of the screen and stays there until the section lets go. Continuous both ways.
+// Only transform: T = wanted top − the top that sticky gives by itself. Sticky stays at 0 until the scene
+// lets go and then follows the scroll down to −overflyt at p = 1, where T is 0 again.
 function tegnOverflyt(i, pi) {
   if (redusert || !overflyt[i]) return;
   const t = klem((pi - 0.7) / 0.2);
@@ -211,7 +211,7 @@ function nyMaaling() {
 addEventListener('scroll', vekk, { passive: true });
 addEventListener('resize', () => { if (klar) nyMaaling(); });
 
-// ---------- navigasjon ----------
+// ---------- navigation ----------
 function oppdaterUI() {
   const id = ider[indeks];
   tellerN.textContent = String(indeks + 1);
@@ -264,7 +264,7 @@ mq.addEventListener('change', (e) => {
   nyMaaling();
 });
 
-// ---------- hero: slagordet ord for ord ved lasting ----------
+// ---------- hero: the tagline word by word on load ----------
 function ordForOrd() {
   const tag = hero.querySelector('.cut-hero__tagline');
   if (!tag || tag.dataset.delt !== undefined) return;
@@ -292,7 +292,7 @@ function ordForOrd() {
   });
 }
 
-// ---------- install: kopiknapper ----------
+// ---------- install: copy buttons ----------
 for (const knapp of document.querySelectorAll('.cut-kode__kopier')) {
   let tid = 0;
   knapp.addEventListener('click', async () => {
@@ -315,7 +315,7 @@ for (const knapp of document.querySelectorAll('.cut-kode__kopier')) {
   });
 }
 
-// ---------- lasting (10 §4.2) ----------
+// ---------- loading ----------
 function plassholder(mal, navn) {
   const seksjon = document.getElementById(navn);
   mal.innerHTML = '';

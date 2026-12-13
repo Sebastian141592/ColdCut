@@ -1,11 +1,15 @@
 {
   "name": "dfo-coldcut",
   "displayName": "Coldcut",
-  "version": "0.5.9",
+  "version": "0.5.17",
   "engines": { "claude-code": ">=2.1.330" },
   "description": "When a session has sat idle and its cache has expired, Coldcut shortens the conversation before the next message, so it costs less to continue. Runs on your machine without a model call, and cut parts can be looked up again.",
   "author": { "name": "Sebastian Swahn" },
-  "license": "CC-BY-ND-4.0",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Sebastian141592/ColdCut/tree/main/plugins/dfo-coldcut",
+  "repository": "https://github.com/Sebastian141592/ColdCut",
+  "keywords": ["context", "conversation", "cache", "compaction", "transcript", "tokens"],
+  "network": { "hosts": [] },
   "userConfig": {
     "modus": {
       "type": "string",
@@ -17,15 +21,15 @@
     "varm": {
       "type": "string",
       "title": "Warm cut",
-      "description": "The warm cut, at the end of a turn once the context has passed the threshold (varm_min): 300 000 tokens by default. skygge (shadow: measure only): only measures. kutt (cut): cuts. av (off): does nothing. Needs Mode (modus) at skygge or kutt.",
+      "description": "The warm cut, at the end of a turn once the context has passed the threshold (varm_min): 175 000 tokens by default. skygge (shadow: measure only): only measures. kutt (cut): cuts. av (off): does nothing. Needs Mode (modus) at skygge or kutt.",
       "options": ["av", "skygge", "kutt"],
       "default": "av"
     },
     "varm_min": {
       "type": "number",
       "title": "Warm cut: threshold",
-      "description": "Tokens the context must have passed before the warm cut, from 100 000 to 2 000 000. Anything else counts as 300 000. The app compacts by itself at about 368 000 of its 400 000. DFO_COLDCUT_VARM_MIN comes first.",
-      "default": 300000
+      "description": "Tokens the context must have passed before the warm cut, from 100 000 to 2 000 000. Anything else counts as 175 000. The app compacts by itself at about 368 000 of its 400 000. DFO_COLDCUT_VARM_MIN comes first.",
+      "default": 175000
     },
     "slakk": {
       "type": "number",
@@ -36,13 +40,13 @@
     "hale": {
       "type": "number",
       "title": "Cut: tail",
-      "description": "Tokens of the newest messages a cut keeps word for word, from 10 000 to 40 000, for the cold and the warm cut. Anything else counts as 40 000. A smaller tail saves more and leaves less of the conversation word for word.",
-      "default": 40000
+      "description": "Tokens of the newest messages a cut keeps word for word, at most (it estimates on the safe side, so usually fewer), from 10 000 to 40 000, for the cold and the warm cut. Anything else counts as 25 000. A smaller tail saves more and leaves less of the conversation word for word.",
+      "default": 25000
     },
     "hode": {
       "type": "number",
       "title": "Cut: head",
-      "description": "Tokens of the head a cut keeps (what was asked and answered before it), from 3 000 to 12 000, for the cold and the warm cut. Anything else counts as 12 000.",
+      "description": "Tokens of the head a cut keeps (what was asked and answered before it), at most, from 3 000 to 12 000, for the cold and the warm cut. Anything else counts as 12 000.",
       "default": 12000
     },
     "kald_min": {
@@ -54,7 +58,14 @@
     "stubber": {
       "type": "string",
       "title": "Cut: stubs",
-      "description": "paa (on): a tool result of more than 8 000 characters in an older turn of the tail is kept as its first 2 000 and last 1 000 characters, with the way back (Snip's hent tool, a new Read, or the lookup script oppslag.py). av (off): the tail is kept as it is.",
+      "description": "paa (on): a tool result of more than 8 000 characters in an older turn of the tail is kept as its first 2 000 and last 1 000 characters, with the way back (a new Read or the lookup script oppslag.py; a result that Snip (dfo-snip) cut is got with Snip's own hent tool, if it is installed (Snip is no longer distributed)). av (off): the tail is kept as it is.",
+      "options": ["av", "paa"],
+      "default": "av"
+    },
+    "jobbkutt": {
+      "type": "string",
+      "title": "Warm cut: jobs",
+      "description": "paa (on): a background job first seen by Coldcut in the last hour no longer stops the warm cut when Claude can see what it is: a shell or monitor job, listed in the head, with a description or its ID in a tool result of the kept tail. A subagent, a workflow, a job the head cannot list and a list that is not known still stop it. The cold cut is unchanged. av (off): any such job stops the warm cut, as in 0.5.15.",
       "options": ["av", "paa"],
       "default": "av"
     }

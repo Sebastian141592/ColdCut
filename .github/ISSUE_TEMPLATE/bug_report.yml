@@ -1,0 +1,53 @@
+name: Bug report
+description: Something does not work as the README says.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. This is a one-person project with **no support and no promise of replies or fixes**; issues are read when time allows.
+
+        **Do not paste secrets, tokens, keys, personal data or the text of your conversations.** Replace names and paths with made-up ones. For a security problem, do not use this form: see [SECURITY.md](https://github.com/Sebastian141592/ColdCut/blob/main/SECURITY.md).
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Coldcut version
+      description: "`claude plugin list` shows it."
+    validations:
+      required: true
+  - type: input
+    id: claude-code-version
+    attributes:
+      label: Claude Code version
+      description: "`claude --version`. Also say if you use the terminal or the Code tab of the Claude app."
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: macOS 15, Ubuntu 24.04, Windows 11 ...
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options you have set
+      description: "For example `modus`. `claude plugin configure dfo-coldcut@dfo-plugins` shows them."
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you send
+      options:
+        - label: I removed secrets, private text and personal paths from everything I pasted.
+          required: true
+        - label: This is not a security problem (those go through SECURITY.md).
+          required: true

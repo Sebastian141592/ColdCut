@@ -1,24 +1,22 @@
-/* cut.css – skallet for «Cut» v2 (brief 10-cut.md + tillegg 11-cut-rull.md §2, modul A, UI 20).
-   Loddrett rulling med sticky scener. Bare egne klasser med prefiks cut-. tokens.css lenkes uendret.
-   Klassene panelene kan bruke (§4.4): .cut-figur .cut-kicker .cut-ingress .cut-fakta
-   .cut-versjon .cut-igjen .cut-kode (+ .cut-tekst for tekstkolonnen).
-   Skallet setter --p (0–1) på hver <section> og animerer [data-inn] og [data-dybde]. */
+/* cut.css – the shell for "Cut" v2.
+   Vertical scrolling with sticky scenes. Only its own classes, prefixed cut-. tokens.css is linked unchanged.
+   Classes the panels can use: .cut-figur .cut-kicker .cut-ingress .cut-fakta
+   .cut-versjon .cut-igjen .cut-kode (+ .cut-tekst for the text column).
+   The shell sets --p (0–1) on each <section> and animates [data-inn] and [data-dybde]. */
 
 :root {
   --cut-topp-h: 72px;
-  --cut-scene-h: 300vh;            /* Coldcut, Snip, Toolshed (11 §2) */
+  --cut-scene-h: 300vh;            /* Coldcut */
   --cut-hero-h: 200vh;
   --aktiv-accent: var(--text);
 }
 :root[data-aktiv="coldcut"] { --aktiv-accent: var(--cyan); }
-:root[data-aktiv="snip"] { --aktiv-accent: var(--w-reread); }
-:root[data-aktiv="toolshed"] { --aktiv-accent: var(--w-sub); }
 :root[data-aktiv="install"] { --aktiv-accent: var(--electric-ink); }
 
 html { overscroll-behavior-x: none; }
 body { overflow-x: clip; }
 
-/* ---------- faste elementer ---------- */
+/* ---------- fixed elements ---------- */
 .cut-fremdrift {
   position: fixed; inset: 0 0 auto 0; z-index: 20; height: 2px;
   pointer-events: none;
@@ -51,7 +49,7 @@ body { overflow-x: clip; }
 .cut-teller { color: var(--muted); min-width: 4ch; text-align: right; }
 .cut-teller b { color: var(--text); font-weight: 500; }
 
-/* loddrett prikklinje til høyre (11 §2) */
+/* vertical dotted line on the right */
 .cut-prikker {
   position: fixed; right: var(--s-4); top: 50%; z-index: 10;
   transform: translateY(-50%);
@@ -64,8 +62,6 @@ body { overflow-x: clip; }
   border-radius: var(--r-pill);
 }
 .cut-prikk[data-gaa="coldcut"] { --prikk-accent: var(--cyan); }
-.cut-prikk[data-gaa="snip"] { --prikk-accent: var(--w-reread); }
-.cut-prikk[data-gaa="toolshed"] { --prikk-accent: var(--w-sub); }
 .cut-prikk[data-gaa="install"] { --prikk-accent: var(--electric-ink); }
 .cut-prikk::before, .cut-prikk__fyll {
   content: ""; position: absolute; left: 11px; top: 6px;
@@ -80,7 +76,7 @@ body { overflow-x: clip; }
 }
 .cut-prikk[aria-current="true"]::before { opacity: 1; }
 
-/* ---------- seksjonene (11 §2) ---------- */
+/* ---------- sections ---------- */
 .cut-flate { display: block; }
 .cut-spor { display: block; }
 .cut-panel {
@@ -91,12 +87,10 @@ body { overflow-x: clip; }
 .cut-panel:focus { outline: none; }
 #hero { height: var(--cut-hero-h); --panel-accent: var(--text); }
 #coldcut { --panel-accent: var(--cyan); }
-#snip { --panel-accent: var(--w-reread); }
-#toolshed { --panel-accent: var(--w-sub); }
 #install { height: auto; --panel-accent: var(--electric-ink); }
 
-/* ---------- panelmal (§2): sticky scene ---------- */
-/* Fragmentet har to rot-elementer: tekstkolonnen først, figuren sist. */
+/* ---------- panel template: sticky scene ---------- */
+/* The fragment has two root elements: the text column first, the figure last. */
 .cut-panel__innhold {
   position: sticky; top: 0;
   min-height: 100vh; min-height: 100svh;
@@ -163,7 +157,7 @@ body { overflow-x: clip; }
 .cut-igjen:hover { color: var(--text); border-color: var(--line-strong); }
 .cut-igjen:active { transform: scale(.96); }
 
-/* kodeblokk */
+/* code block */
 .cut-kode {
   position: relative;
   background: var(--terminal-bg);
@@ -196,7 +190,7 @@ body { overflow-x: clip; }
 .cut-kode__linje { display: block; padding-left: 2ch; text-indent: -2ch; }
 .cut-kode__linje::before { content: "$ "; color: var(--terminal-prompt); }
 
-/* ---------- hero (§2.1 + 11 §2) ---------- */
+/* ---------- hero ---------- */
 .cut-hero { grid-template-columns: minmax(0, 960px); }
 .cut-hero > :first-child { grid-column: 1; }
 .cut-hero__tittel { margin-left: -.04em; }
@@ -236,7 +230,7 @@ body { overflow-x: clip; }
 .cut-knapp:hover { background: var(--electric-hover); }
 .cut-pille:active, .cut-knapp:active { transform: scale(.97); }
 
-/* «Scroll»-hint med en liten linje som går nedover */
+/* "Scroll" hint with a small line that moves down */
 .cut-hint {
   position: absolute; left: 50%; bottom: var(--s-6);
   transform: translateX(-50%);
@@ -261,26 +255,26 @@ body { overflow-x: clip; }
 }
 [data-redusert] .cut-hint__linje::after { animation: none; transform: translateY(10px); }
 
-/* ---------- install (§2.5) ---------- */
+/* ---------- install ---------- */
 #install .cut-panel__innhold { grid-template-columns: minmax(0, 420px) minmax(0, 600px); padding-bottom: var(--s-9); }
 .cut-install__kode { display: grid; gap: var(--s-5); }
 .cut-install__meta { margin-top: var(--s-6); display: grid; gap: var(--s-2); }
 .cut-install__meta a, .cut-versjon a { color: var(--muted); }
 .cut-install__meta a:hover, .cut-versjon a:hover { color: var(--text); }
 
-/* plassholder når en panelfil mangler */
+/* placeholder when a panel file is missing */
 .cut-plassholder { grid-column: 1 / -1 !important; text-align: left; max-width: 440px; justify-self: center; width: 100%; }
 .cut-plassholder .t-meta { margin-top: var(--s-4); }
 
-/* ---------- redusert bevegelse (11 §4): vanlig høyde, ingen sticky ---------- */
+/* ---------- reduced motion: normal height, no sticky ---------- */
 [data-redusert] .cut-panel, [data-redusert] #hero { height: auto; }
 [data-redusert] .cut-panel__innhold { position: relative; }
 
-/* ---------- smal skjerm (< 900 px) ---------- */
+/* ---------- narrow screen (< 900 px) ---------- */
 @media (max-width: 899px) {
   :root { --cut-topp-h: 56px; --cut-scene-h: 220vh; }
   .cut-topp { padding-inline: var(--s-4); background: var(--bg); }
-  /* a11y funn 13: høye scener glir opp under toppfeltet, så feltet er tett her og toner ut under */
+  /* tall scenes slide up under the top bar, so the bar is solid here and fades out below it */
   .cut-topp::after {
     content: ""; position: absolute; inset: 100% 0 auto 0; height: var(--s-3);
     background: linear-gradient(to bottom, var(--bg), color-mix(in srgb, var(--bg) 0%, transparent));

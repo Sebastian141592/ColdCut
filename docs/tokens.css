@@ -1,11 +1,11 @@
-/* tokens.css – designsystemet for FLOW-mockupene (00-designsystem.md §2–§5).
-   Mørk modus er standard. Lys modus: <html data-theme="light"> (bare mockup 2 og komponentarket).
-   KLASSENAVN OG VARIABELNAVN ER FROSNE fra MILEPÆL A. Endringer krever ja fra masterchatten. */
+/* tokens.css – the design system for the site.
+   Dark mode is the default.
+   Class and variable names are shared by the shell and the panels. */
 
 :root, [data-theme="dark"] {
   color-scheme: dark;
 
-  /* §2.1 flater og tekst */
+  /* surfaces and text */
   --bg: #0B0D10;
   --surface: #12161D;
   --surface-2: #1A1F28;
@@ -22,7 +22,7 @@
   --white: #FFFFFF;
   --on-electric: #FFFFFF;
 
-  /* §2.2 innhold i elva */
+  /* content of the context stream */
   --c-prefix: #1C2B45;
   --c-new: #00F2FE;
   --c-carried: #2B3E5C;
@@ -30,13 +30,13 @@
   --c-compact: #3D4F6E;
   --c-output: #FFFFFF;
 
-  /* §2.3 de fem typene sløsing */
+  /* the five types of waste */
   --w-cache: #FF6B2C;
   --w-reread: #FFB224;
   --w-repeat: #FF3D9A;
   --w-dead: #8E97A8;
   --w-sub: #9B6BFF;
-  /* RGB-trippel til rgba() og canvas */
+  /* RGB triplets for rgba() and canvas */
   --w-cache-rgb: 255, 107, 44;
   --w-reread-rgb: 255, 178, 36;
   --w-repeat-rgb: 255, 61, 154;
@@ -45,13 +45,13 @@
   --cyan-rgb: 0, 242, 254;
   --electric-rgb: 0, 85, 255;
 
-  /* §2.5 glød */
+  /* glow */
   --glow-cyan: 0 0 0 1px rgba(0,242,254,.35), 0 0 16px rgba(0,242,254,.35), 0 0 48px rgba(0,242,254,.15);
   --glow-blue: 0 0 0 1px rgba(0,85,255,.45), 0 0 24px rgba(0,85,255,.45);
   --glow-a1: 0 0 0 1px rgba(255,107,44,.35), 0 0 16px rgba(255,107,44,.35), 0 0 48px rgba(255,107,44,.15);
   --glow-a2: 0 0 0 1px rgba(255,178,36,.35), 0 0 16px rgba(255,178,36,.35), 0 0 48px rgba(255,178,36,.15);
   --glow-a3: 0 0 0 1px rgba(255,61,154,.35), 0 0 16px rgba(255,61,154,.35), 0 0 48px rgba(255,61,154,.15);
-  --glow-a4: none; /* a4 har ingen glød */
+  --glow-a4: none; /* a4 has no glow */
   --glow-a5: 0 0 0 1px rgba(155,107,255,.35), 0 0 16px rgba(155,107,255,.35), 0 0 48px rgba(155,107,255,.15);
   --text-glow: 0 0 24px rgba(0,242,254,.45);
 
@@ -66,15 +66,15 @@
   --hover-wash: rgba(255,255,255,.04);
   --track: rgba(255,255,255,.04);
 
-  /* chips (egne tokens så lys modus kan overstyre) */
-  /* stiltokens (05-tre-stiler.md): hver mockup overstyrer disse i sin theme.css */
-  --accent: var(--cyan); --accent-rgb: var(--cyan-rgb);              /* valg, fokus, spillehode */
-  --ink: var(--text);                 /* blekklinje (look 'ink') */
+  /* chips (own tokens so light mode can override them) */
+  /* style tokens: a theme can override these */
+  --accent: var(--cyan); --accent-rgb: var(--cyan-rgb);              /* selection, focus, playhead */
+  --ink: var(--text);                 /* ink line (the 'ink' look) */
   --font-serif: ui-serif, "New York", Georgia, serif;
-  --glass-blur: blur(20px) saturate(140%);   /* none = ingen glass */
+  --glass-blur: blur(20px) saturate(140%);   /* none = no glass */
   --thumb-shadow: inset 0 1px 0 rgba(255,255,255,.06);
-  --hatch: rgba(142,151,168,.14);     /* skråstreker i likely-chips */
-  --shimmer: rgba(255,255,255,.07);   /* skjelett */
+  --hatch: rgba(142,151,168,.14);     /* hatch lines in likely chips */
+  --shimmer: rgba(255,255,255,.07);   /* skeleton */
   --terminal-bar: rgba(255,255,255,.04); --terminal-dot: #4A525F; --terminal-muted: #8A94A3;
   --terminal-text: #F2F5F8; --terminal-prompt: #00F2FE; --terminal-fg: #C9D1DC;
   --terminal-line: rgba(255,255,255,.06); --terminal-hover: rgba(255,255,255,.08);
@@ -93,7 +93,7 @@
   --ok: #4ADE80;
   --err: #FF6B6B;
 
-  /* §3 typografi */
+  /* typography */
   --font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
   --t-hero: clamp(96px, 16vw, 200px);
@@ -107,7 +107,7 @@
   --t-label: 12px;
   --t-chip: 11px;
 
-  /* §4 avstand, radier, skygge */
+  /* spacing, radii, shadow */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
   --content-max: 1200px;
@@ -117,7 +117,7 @@
   --shadow-2: 0 8px 24px rgba(0,0,0,.45);
   --shadow-3: 0 40px 120px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06);
 
-  /* §5 bevegelse */
+  /* motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -203,7 +203,7 @@
 
 @media (max-width: 899px) { :root { --gutter: 16px; } }
 
-/* et scope kan sette data-theme på en div (brukes i komponentarket for å vise begge temaer) */
+/* a scope can set data-theme on a div (used in the component sheet to show both themes) */
 [data-theme="dark"], [data-theme="light"] { background: var(--bg); color: var(--text); }
 
 /* ---- base ---- */
@@ -226,11 +226,11 @@ img, svg, canvas { display: block; max-width: 100%; }
 .num, .tnum { font-variant-numeric: tabular-nums; }
 .mono { font-family: var(--font-mono); }
 
-/* fokus: aldri fjernet (§4) */
+/* focus: never removed */
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .glass :focus-visible, .tip :focus-visible { box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .25); }
 
-/* typografi-klasser */
+/* typography classes */
 .t-hero { font-size: var(--t-hero); line-height: .9; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .t-h1 { font-size: var(--t-h1); line-height: 1.02; font-weight: 700; letter-spacing: -.03em; }
 .t-h2 { font-size: var(--t-h2); line-height: 1.08; font-weight: 600; letter-spacing: -.02em; }
@@ -244,7 +244,7 @@ img, svg, canvas { display: block; max-width: 100%; }
 .text-muted { color: var(--muted); }
 .text-glow { text-shadow: var(--text-glow); }
 
-/* flater */
+/* surfaces */
 .glass {
   background: var(--glass-bg);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -264,14 +264,14 @@ img, svg, canvas { display: block; max-width: 100%; }
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
 
-/* sløsingstyper som klasser (farge-token pr. type): .wt-a1 … .wt-a5 setter --wt og --wt-rgb */
+/* waste types as classes (a color token per type): .wt-a1 … .wt-a5 set --wt and --wt-rgb */
 .wt-a1 { --wt: var(--w-cache);  --wt-rgb: var(--w-cache-rgb);  --wt-glow: var(--glow-a1); }
 .wt-a2 { --wt: var(--w-reread); --wt-rgb: var(--w-reread-rgb); --wt-glow: var(--glow-a2); }
 .wt-a3 { --wt: var(--w-repeat); --wt-rgb: var(--w-repeat-rgb); --wt-glow: var(--glow-a3); }
 .wt-a4 { --wt: var(--w-dead);   --wt-rgb: var(--w-dead-rgb);   --wt-glow: var(--glow-a4); }
 .wt-a5 { --wt: var(--w-sub);    --wt-rgb: var(--w-sub-rgb);    --wt-glow: var(--glow-a5); }
 
-/* §5 redusert bevegelse: overganger blir 150 ms med bare opasitet */
+/* reduced motion: transitions become 150 ms with opacity only */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .001ms !important;

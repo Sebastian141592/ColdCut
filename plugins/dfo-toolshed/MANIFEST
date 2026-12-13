@@ -1,8 +1,0 @@
-2988054bfb66e227259de852eb695f9db90f1bcf5d7a43880ceed84f360ee478  ./.claude-plugin/icon.png
-8058fe7d34b4220aeaa1f201f1e9e849e17142bc3507fa6aff9150ab85aacd4b  ./.claude-plugin/marketplace.json
-51bc360199b87ba2f41933d5dbe823465adc623c18dada14a5276351a9c1bc5c  ./.claude-plugin/plugin.json
-b464a800efbcb6f224c60113a3f8189e4cba56564058d94864e6b7594239a477  ./LICENSE
-d9371488edfa5c875e43148de56064bd04f3bf77c68b73a83a4580c5737caf6b  ./README.md
-4fab685e2d8e3690eaeaa2788680e439345e2c8ed7d14fad241de547c9aab93e  ./docs/TECHNICAL.md
-c835c92d8e1159d20a40ca78ad654da7433942c3694ffeda0b376b0c4dfd52cf  ./hooks/hooks.json
-431b49f220f25f002f30d837b7e7d3a2ef13bba85ce566a87942f236beb50faf  ./hooks/register.ts

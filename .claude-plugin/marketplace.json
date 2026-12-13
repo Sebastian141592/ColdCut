@@ -1,6 +1,6 @@
 {
   "name": "dfo-plugins",
-  "description": "Coldcut, Snip and Toolshed: three local plugins for Claude Code that cut what a long session carries around.",
+  "description": "When a session has sat idle and its cache has expired, Coldcut shortens the conversation before the next message, so it costs less to continue. Runs on your machine without a model call, and cut parts can be looked up again.",
   "owner": {
     "name": "Sebastian Swahn"
   },
@@ -9,19 +9,7 @@
       "name": "dfo-coldcut",
       "source": "./plugins/dfo-coldcut",
       "description": "When a session has sat idle and its cache has expired, Coldcut shortens the conversation before the next message, so it costs less to continue. Runs on your machine without a model call, and cut parts can be looked up again.",
-      "version": "0.5.9"
-    },
-    {
-      "name": "dfo-snip",
-      "source": "./plugins/dfo-snip",
-      "description": "While Claude works, Snip cuts the middle out of very large tool results. Claude sees the start and the end, the full result stays on your machine, and the rest can be fetched when needed.",
-      "version": "0.3.6"
-    },
-    {
-      "name": "dfo-toolshed",
-      "source": "./plugins/dfo-toolshed",
-      "description": "Toolshed puts seldom-used tools behind ToolSearch to make requests smaller. Claude loads them with ToolSearch when it needs them.",
-      "version": "0.2.5"
+      "version": "0.5.17"
     }
   ]
 }
