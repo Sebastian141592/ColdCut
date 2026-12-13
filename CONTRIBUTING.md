@@ -23,6 +23,10 @@ A problem that could affect someone's security is not reported in a public issue
 
 Open an issue with the feature request form. Say what you are trying to do and what gets in the way. A small, concrete request has the best chance.
 
+## Where to start
+
+Looking for something small? Issues labelled [good first issue](https://github.com/Sebastian141592/ColdCut/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are meant to be small and self-contained: a sentence in the documentation, a missing detail in a README, a report from an operating system the plugin has not been tried on (only macOS is), or a small fix. There may be none open, and nobody is promised that an idea is accepted. A change to what the plugin does or stores needs more care: see the rules for pull requests below.
+
 ## Sending a pull request
 
 - Keep it small and about one thing. Say in the description what changes for the user and why.

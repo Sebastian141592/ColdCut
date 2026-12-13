@@ -10,17 +10,17 @@
 
 *Carry less. Keep it in reach.*
 
+**Coldcut shortens a long Claude Code session that has sat idle, so it costs less to continue, and what it cut stays within Claude's reach.**
+
+<!-- Demo GIF (placeholder): add a short screen recording of Coldcut here, below the tagline. -->
+
 [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![Claude Code 2.1.330+](https://img.shields.io/badge/Claude_Code-2.1.330+-informational)](#quick-start)
+[![latest release](https://img.shields.io/github/v/release/Sebastian141592/ColdCut?display_name=release)](https://github.com/Sebastian141592/ColdCut/releases)
+[![Claude Code ≥ 2.1.330](https://img.shields.io/badge/Claude_Code-%E2%89%A5_2.1.330-informational)](#quick-start)
+[![tested on macOS](https://img.shields.io/badge/tested_on-macOS-lightgrey)](#quick-start)
 [![local: no model calls · no network code](https://img.shields.io/badge/local-no_model_calls_·_no_network_code-success)](#what-is-stored-and-where)
 
-When a session has sat idle and its cache has expired, Coldcut shortens the conversation before the next message, so it costs less to continue. Runs on your machine without a model call, and cut parts can be looked up again. It contains no network code. Free means free: there is no price, no paid version, no license key and no paid support.
-
-| Plugin | What it does | Within Claude's reach through |
-|---|---|---|
-| [Coldcut](plugins/dfo-coldcut) | When a session has sat idle and its cache has expired, Coldcut shortens the conversation before the next message, so it costs less to continue. | `mcp__dfo-coldcut__oppslag` |
-
-The plugin id (`dfo-coldcut`) and the marketplace name (`dfo-plugins`) are just names. The repository also held a second plugin, Snip, which is no longer here: see [Snip is no longer here](#snip-is-no-longer-here).
+[Quick start](#quick-start) · [What it does](#what-it-does) · [Options](#change-an-option-later) · [Update](#update) · [Pin a version](#pin-a-version) · [Uninstall](#uninstall) · [Limits](#limits) · [Troubleshooting](#troubleshooting) · [Contributing](#contributing) · [License](#license)
 
 ## Quick start
 
@@ -31,7 +31,7 @@ claude plugin marketplace add Sebastian141592/ColdCut
 claude plugin install dfo-coldcut@dfo-plugins
 ```
 
-To install it **switched on** instead:
+To install it **switched on** instead, add `--config modus=kutt`:
 
 ```
 claude plugin install dfo-coldcut@dfo-plugins --config modus=kutt
@@ -49,9 +49,19 @@ The values are Norwegian words: `av` is off, `skygge` is shadow (measure only, c
 
 ## What it does
 
+When a session has sat idle and its cache has expired, Coldcut shortens the conversation before the next message, so it costs less to continue. Runs on your machine without a model call, and cut parts can be looked up again. It contains no network code. Free means free: there is no price, no paid version, no license key and no paid support.
+
+| Plugin | What it does | Within Claude's reach through |
+|---|---|---|
+| [Coldcut](plugins/dfo-coldcut) | When a session has sat idle and its cache has expired, Coldcut shortens the conversation before the next message, so it costs less to continue. | `mcp__dfo-coldcut__oppslag` |
+
+The plugin id (`dfo-coldcut`) and the marketplace name (`dfo-plugins`) are just names. The repository also held a second plugin, Snip, which is no longer here: see [Snip is no longer here](#snip-is-no-longer-here).
+
 <img src="bilder/coldcut.svg" alt="Coldcut" width="640">
 
 **Coldcut.** When a session has sat idle until its prompt cache has expired, the whole conversation is written to the cache again at the next message. Coldcut uses that moment to shorten it: it keeps a short head and the newest messages word for word, and the rest stays in the transcript file, where Claude can search it with the plugin's own tool, `mcp__dfo-coldcut__oppslag`. It works locally, without a model call, only when everything it needs is known, and at most once per pause. It does not cut a session where that tool is denied, so what it cuts always stays within Claude's reach. You can keep one project from ever being cut by putting an empty file named `.dfo-coldcut-av` in its folder.
+
+<!-- Screenshots (placeholder): add one or two screenshots here, next to the animation above. -->
 
 ## Change an option later
 
@@ -156,9 +166,14 @@ Coldcut keeps a ledger of numbers, fixed words (token counts, times, the reason 
 - **An update does not change the version.** Run `claude plugin marketplace update dfo-plugins` first, then `claude plugin update dfo-coldcut@dfo-plugins`, then restart (newer Claude Code versions may not need the first step). `claude plugin list` shows the installed version.
 - **The plugin does not seem to run.** Check that it is enabled in `claude plugin list`, or run `claude plugin enable dfo-coldcut@dfo-plugins`.
 
-## Bugs, support and contributions
+## Contributing
 
-This is a one-person, open source project. There is **no support**, and no promise of replies, fixes or release dates. If something is wrong, you can report it as a [GitHub issue](https://github.com/Sebastian141592/ColdCut/issues); read what to include in [CONTRIBUTING.md](CONTRIBUTING.md), and leave out anything private. Problems that could affect someone's security go through [SECURITY.md](SECURITY.md), not a public issue. Contributions are welcome under the same license (see [CONTRIBUTING.md](CONTRIBUTING.md)); the [Code of Conduct](CODE_OF_CONDUCT.md) applies. The project takes no money: no sponsorship, no paid support.
+This is a one-person, open source project, and contributions are welcome under the same license (Apache-2.0). There is **no support**, and no promise of replies, fixes, release dates or that a pull request is answered or merged. The project takes no money: no sponsorship, no paid support. [CONTRIBUTING.md](CONTRIBUTING.md) says what to include in a report, how to send a change and what to leave out (anything private). The [Code of Conduct](CODE_OF_CONDUCT.md) applies.
+
+- [Report a bug](https://github.com/Sebastian141592/ColdCut/issues/new?template=bug_report.yml) or [suggest a change](https://github.com/Sebastian141592/ColdCut/issues/new?template=feature_request.yml) with the issue forms, or look through the [GitHub issues](https://github.com/Sebastian141592/ColdCut/issues).
+- Looking for a small place to start? See the issues labelled [good first issue](https://github.com/Sebastian141592/ColdCut/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). There may be none open.
+- A problem that could affect someone's security: [SECURITY.md](SECURITY.md). Report it privately, not in a public issue.
+- Sending a pull request: start from the [pull request template](.github/pull_request_template.md).
 
 ## Not affiliated with Anthropic
 
