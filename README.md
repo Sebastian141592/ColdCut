@@ -1,22 +1,22 @@
 <p align="center">
-  <img src="bilder/coldcut-ikon.png" width="96" alt="Coldcut icon">
+  <img src="bilder/coldcut-ikon.png" width="96" alt="ColdCut icon">
 </p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="bilder/cut-banner.svg">
     <source media="(prefers-color-scheme: light)" srcset="bilder/cut-banner-lys.svg">
-    <img src="bilder/cut-banner.svg" alt="Cut: Coldcut. Carry less. Keep it in reach.">
+    <img src="bilder/cut-banner.svg" alt="Cut: ColdCut. Carry less. Keep it in reach.">
   </picture>
 </p>
 
-# Coldcut
+# ColdCut
 
 *Carry less. Keep it in reach.*
 
-**Coldcut shortens a long Claude Code session that has sat idle, so it costs less to continue, and what it cut stays within Claude's reach.**
+**ColdCut shortens a long Claude Code session that has sat idle, so it costs less to continue, and what it cut stays within Claude's reach.**
 
-<!-- Demo GIF (placeholder): add a short screen recording of Coldcut here, below the tagline. -->
+<!-- Demo GIF (placeholder): add a short screen recording of ColdCut here, below the tagline. -->
 
 [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![latest release](https://img.shields.io/github/v/release/Sebastian141592/ColdCut?display_name=release)](https://github.com/Sebastian141592/ColdCut/releases)
@@ -47,23 +47,23 @@ Restart Claude Code afterwards. Run the commands in a terminal. The plugin then 
 
 | Plugin | Measures only until you set | Switched on with |
 |---|---|---|
-| Coldcut | `modus` = `skygge` (shadow: measure only) | `modus` = `kutt` (cut) |
+| ColdCut | `modus` = `skygge` (shadow: measure only) | `modus` = `kutt` (cut) |
 
 The values are Norwegian words: `av` is off, `skygge` is shadow (measure only, change nothing), `paa` is on and `kutt` is cut. The plugin's README lists every option.
 
 ## What it does
 
-When a session has sat idle and its cache has expired, Coldcut shortens the conversation before the next message, so it costs less to continue. Runs on your machine without a model call, and cut parts can be looked up again. It contains no network code. Free means free: there is no price, no paid version, no license key and no paid support.
+When a session has sat idle and its cache has expired, ColdCut shortens the conversation before the next message, so it costs less to continue. Runs on your machine without a model call, and cut parts can be looked up again. It contains no network code. Free means free: there is no price, no paid version, no license key and no paid support.
 
 | Plugin | What it does | Within Claude's reach through |
 |---|---|---|
-| [Coldcut](plugins/dfo-coldcut) | When a session has sat idle and its cache has expired, Coldcut shortens the conversation before the next message, so it costs less to continue. | `mcp__dfo-coldcut__oppslag` |
+| [ColdCut](plugins/dfo-coldcut) | When a session has sat idle and its cache has expired, ColdCut shortens the conversation before the next message, so it costs less to continue. | `mcp__dfo-coldcut__oppslag` |
 
 The plugin id (`dfo-coldcut`) and the marketplace name (`dfo-plugins`) are just names. The repository also held a second plugin, Snip, which is no longer here: see [Snip is no longer here](#snip-is-no-longer-here).
 
-<img src="bilder/coldcut.svg" alt="Coldcut" width="640">
+<img src="bilder/coldcut.svg" alt="ColdCut" width="640">
 
-**Coldcut.** When a session has sat idle until its prompt cache has expired, the whole conversation is written to the cache again at the next message. Coldcut uses that moment to shorten it: it keeps a short head and the newest messages word for word, and the rest stays in the transcript file, where Claude can search it with the plugin's own tool, `mcp__dfo-coldcut__oppslag`. It works locally, without a model call, only when everything it needs is known, and at most once per pause. It does not cut a session where that tool is denied, so what it cuts always stays within Claude's reach. You can keep one project from ever being cut by putting an empty file named `.dfo-coldcut-av` in its folder.
+**ColdCut.** When a session has sat idle until its prompt cache has expired, the whole conversation is written to the cache again at the next message. ColdCut uses that moment to shorten it: it keeps a short head and the newest messages word for word, and the rest stays in the transcript file, where Claude can search it with the plugin's own tool, `mcp__dfo-coldcut__oppslag`. It works locally, without a model call, only when everything it needs is known, and at most once per pause. It does not cut a session where that tool is denied, so what it cuts always stays within Claude's reach. You can keep one project from ever being cut by putting an empty file named `.dfo-coldcut-av` in its folder.
 
 <!-- Screenshots (placeholder): add one or two screenshots here, next to the animation above. -->
 
@@ -75,7 +75,7 @@ The plugin id (`dfo-coldcut`) and the marketplace name (`dfo-plugins`) are just 
 echo '{"modus":"kutt"}' | claude plugin configure dfo-coldcut@dfo-plugins --values-stdin
 ```
 
-Every value is written as text, in quotes, also a number: `{"slakk":"3"}` is saved, while `{"slakk":3}` is refused with "The input on stdin isn't a JSON object of strings". A word that is not allowed is refused, with a message that says which words are. A number outside its range is saved, but Coldcut counts it as the default (see the plugin's README). Restart Claude Code for a change to apply.
+Every value is written as text, in quotes, also a number: `{"slakk":"3"}` is saved, while `{"slakk":3}` is refused with "The input on stdin isn't a JSON object of strings". A word that is not allowed is refused, with a message that says which words are. A number outside its range is saved, but ColdCut counts it as the default (see the plugin's README). Restart Claude Code for a change to apply.
 
 ## Update
 
@@ -150,13 +150,13 @@ This repository used to hold a second plugin, Snip (`dfo-snip`, last version 0.3
 claude plugin uninstall dfo-snip@dfo-plugins
 ```
 
-This also removes its data folder, which holds the whole tool results it saved when it cut them out of a conversation. Add `--keep-data` to keep that folder. As for Coldcut, Claude Code keeps a copy of the installed version in its plugin cache.
+This also removes its data folder, which holds the whole tool results it saved when it cut them out of a conversation. Add `--keep-data` to keep that folder. As for ColdCut, Claude Code keeps a copy of the installed version in its plugin cache.
 
 ## What is stored, and where
 
 Everything stays on your machine, in the plugin's data folder under your Claude config folder (`plugins/data/`, by default `~/.claude/plugins/data/`). Nothing is stored inside your projects.
 
-Coldcut keeps a ledger of numbers, fixed words (token counts, times, the reason for a decision) and session ids, never message text, names or paths. The plugin's README has the details: who can read the files, backups, and what stays behind after uninstall.
+ColdCut keeps a ledger of numbers, fixed words (token counts, times, the reason for a decision) and session ids, never message text, names or paths. The plugin's README has the details: who can read the files, backups, and what stays behind after uninstall.
 
 ## Limits
 
@@ -181,16 +181,16 @@ This is a one-person, open source project, and contributions are welcome under t
 
 ## Not affiliated with Anthropic
 
-Coldcut is an independent project. It is not made, endorsed or supported by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic, PBC.
+ColdCut is an independent project. It is not made, endorsed or supported by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic, PBC.
 
 ## License
 
 Copyright 2026 Sebastian Swahn. Licensed under the [Apache License, Version 2.0](LICENSE) (SPDX: `Apache-2.0`): you may use, copy, change and share the plugin, also in commercial work, as the license says. It is provided "as is", without warranty of any kind, and the author is not liable for any harm or loss that comes from using it (sections 7 and 8 of the license). See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-Coldcut versions before 0.5.17, and all versions of Snip (up to and including 0.3.6), were released under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/legalcode). Whoever got them under that license keeps it for those versions.
+ColdCut versions before 0.5.17, and all versions of Snip (up to and including 0.3.6), were released under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/legalcode). Whoever got them under that license keeps it for those versions.
 
 ## Names and trademarks
 
-Coldcut is the name of this plugin. It is not claimed as a registered trademark. Other, unrelated products and companies use the same or similar names, and this plugin is not affiliated with them. In particular, the Coldcut name here has no connection to the music duo Coldcut or to other companies with similar names.
+ColdCut is the name of this plugin. It is not claimed as a registered trademark. Other, unrelated products and companies use the same or similar names, and this plugin is not affiliated with them. In particular, the ColdCut name here has no connection to the music duo Coldcut or to other companies with similar names.
 
 The Apache License (section 6) does not grant permission to use the names, trademarks or logos of the licensor, except for reasonable and customary use in describing the origin of the work. If you publish a modified version, give it a name of its own and say what you changed.

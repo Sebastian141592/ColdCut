@@ -1,6 +1,6 @@
 # Contributing
 
-Coldcut is a one-person, open source project. Contributions are welcome, but please read this first.
+ColdCut is a one-person, open source project. Contributions are welcome, but please read this first.
 
 **There is no support, and no promise of replies.** Issues and pull requests are read when time allows. A report or a pull request may get no answer, and a fix or a release date is never promised. The project takes no money: no sponsorship and no paid support.
 
@@ -10,7 +10,7 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 Open an issue (choose the bug report form): <https://github.com/Sebastian141592/ColdCut/issues>. It helps most if you say:
 
-- which version of Coldcut you use (`claude plugin list` shows it),
+- which version of ColdCut you use (`claude plugin list` shows it),
 - your Claude Code version (`claude --version`) and your operating system,
 - which options you have set (`claude plugin configure dfo-coldcut@dfo-plugins` shows them),
 - what you did, what you expected and what happened instead.
@@ -43,4 +43,4 @@ Only send in work that is yours to give: your own code, or code whose license al
 
 ## Your own version
 
-You may change and share your own version, also in commercial work, as the license says. The name "Coldcut" is not licensed beyond section 6 of the license, so give a modified version a name of its own and say what you changed.
+You may change and share your own version, also in commercial work, as the license says. The name "ColdCut" is not licensed beyond section 6 of the license, so give a modified version a name of its own and say what you changed.

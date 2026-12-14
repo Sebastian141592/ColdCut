@@ -1,6 +1,6 @@
 # Security
 
-This policy covers the plugin in this repository: Coldcut (`dfo-coldcut`).
+This policy covers the plugin in this repository: ColdCut (`dfo-coldcut`).
 
 ## Reporting a vulnerability
 
@@ -8,7 +8,7 @@ Please report security problems privately through GitHub's **Private vulnerabili
 
 1. Open the repository's **Security** tab.
 2. Choose **Report a vulnerability**.
-3. Describe what you found, which version of Coldcut it affects (`claude plugin list` shows the version), your Claude Code version (`claude --version`) and operating system, and the steps that show the problem.
+3. Describe what you found, which version of ColdCut it affects (`claude plugin list` shows the version), your Claude Code version (`claude --version`) and operating system, and the steps that show the problem.
 
 Please do not open a public issue, pull request or discussion for a security problem, and do not report one by email. Use made-up data in your report: no real secrets, tokens, personal data or session logs.
 
@@ -18,7 +18,7 @@ This is a free project, maintained in spare time, with no paid support. There is
 
 ## Supported versions
 
-Only the newest version of Coldcut is supported. Fixes are not backported. To update:
+Only the newest version of ColdCut is supported. Fixes are not backported. To update:
 
 ```
 claude plugin marketplace update dfo-plugins

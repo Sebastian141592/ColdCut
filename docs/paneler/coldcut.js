@@ -1,4 +1,4 @@
-// The Coldcut panel. No exports.
+// The ColdCut panel. No exports.
 // v2: one paused Web Animations timeline (T ms). Each element has ONE animation over all of T with keyframes
 // at fixed times, so the values never fight. panel:fremdrift sets currentTime = mapp(p) · T (p 0.10–0.90),
 // both ways. Replay plays by itself; the next panel:fremdrift takes over. No layout reads; only transform and opacity.

@@ -6,7 +6,7 @@
 
 :root {
   --cut-topp-h: 72px;
-  --cut-scene-h: 300vh;            /* Coldcut */
+  --cut-scene-h: 300vh;            /* ColdCut */
   --cut-hero-h: 200vh;
   --aktiv-accent: var(--text);
 }

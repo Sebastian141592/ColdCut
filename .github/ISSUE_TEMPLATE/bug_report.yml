@@ -12,7 +12,7 @@ body:
   - type: input
     id: plugin-version
     attributes:
-      label: Coldcut version
+      label: ColdCut version
       description: "`claude plugin list` shows it."
     validations:
       required: true

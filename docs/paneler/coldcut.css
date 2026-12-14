@@ -1,4 +1,4 @@
-/* The Coldcut panel. Everything under #coldcut, prefix cc-.
+/* The ColdCut panel. Everything under #coldcut, prefix cc-.
    v2: the timeline is Web Animations in coldcut.js (paused, scrubbed by panel:fremdrift). Only transform and opacity are animated.
    The CSS here describes the END IMAGE, so the figure is right also without JS and in reduced motion. */
 

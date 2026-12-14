@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="t d">
-  <title id="t">Coldcut: a conversation is cut after an idle pause</title>
+  <title id="t">ColdCut: a conversation is cut after an idle pause</title>
   <desc id="d">A conversation of message bars. After an idle pause the middle is cut; the head and the newest messages stay word for word, and the middle is replaced by a marker that Claude can search with oppslag.</desc>
   <style>
     svg { --bg:#0B0D10; --surface:#12161D; --surface2:#1A1F28; --line:#262C36; --line2:#3A4250;
