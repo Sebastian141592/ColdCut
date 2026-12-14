@@ -12,6 +12,7 @@ Snip (`dfo-snip`) is no longer in this repository or in the `dfo-plugins` market
 
 ### Changed
 - ColdCut docs and marketplace listing: the name is written ColdCut. The plugin's own metadata and the text it prints keep the old spelling until the next release.
+- Docs: the ColdCut README starts with a short part for new users (install, what it does, options, privacy and limits), and everything else is grouped by topic under Details. No fact was dropped: the few version notes that left the README stand in this changelog.
 
 ## [ColdCut 0.5.18] - 2026-12-13
 
