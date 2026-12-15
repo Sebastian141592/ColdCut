@@ -1,8 +1,8 @@
 # Contributing
 
-ColdCut is a one-person, open source project. Contributions are welcome, but please read this first.
+ColdCut is a one-person, open source project. Bug reports, test reports and ideas are welcome as issues. Code is not taken in through pull requests: every change to ColdCut is written within the project itself.
 
-**There is no support, and no promise of replies.** Issues and pull requests are read when time allows. A report or a pull request may get no answer, and a fix or a release date is never promised. The project takes no money: no sponsorship and no paid support.
+**There is no support, and no promise of replies.** Issues are read when time allows. A report may get no answer, and a fix or a release date is never promised. The project takes no money: no sponsorship and no paid support.
 
 By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -23,24 +23,14 @@ A problem that could affect someone's security is not reported in a public issue
 
 Open an issue with the feature request form. Say what you are trying to do and what gets in the way. A small, concrete request has the best chance.
 
-## Where to start
+## Trying it on another system
 
-Looking for something small? Issues labelled [good first issue](https://github.com/Sebastian141592/ColdCut/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are meant to be small and self-contained: a sentence in the documentation, a missing detail in a README, a report from an operating system the plugin has not been tried on (only macOS is), or a small fix. There may be none open, and nobody is promised that an idea is accepted. A change to what the plugin does or stores needs more care: see the rules for pull requests below.
+ColdCut has only been tried on macOS. A report from Windows or Linux helps a lot, also when everything works. Open an issue with the bug report form and say what you ran, what you saw and which versions you use. Leave out anything private, as above.
 
-## Sending a pull request
+## Pull requests
 
-- Keep it small and about one thing. Say in the description what changes for the user and why.
-- Say how you checked it: what you ran or tried, and what you saw. This repository does not include the plugin's test suite, so describe the steps instead of adding tests.
-- Use made-up data in examples and in the steps to reproduce. Never add real transcripts, tool results or paths from your machine.
-- A change that alters what Claude sees in a conversation, or what the plugin stores on disk, needs a clear reason, and the README of the plugin has to say it.
-- There is no promise that a pull request is merged. If you want to keep your own version going, that is what the license is for (see below).
-
-## License of your contribution
-
-The project is licensed under the [Apache License, Version 2.0](LICENSE). Unless you say otherwise, any contribution you send in on purpose is licensed under the same terms, without extra conditions (section 5 of the license). You keep your copyright. There is no contributor license agreement to sign.
-
-Only send in work that is yours to give: your own code, or code whose license allows it. Do not copy code you are not allowed to share.
+Please do not send code as a pull request. It will be closed without being merged, however good it is, and no credit or co-authorship is given for it. Open an issue that describes the problem or the idea instead. If a fix is needed, it is written within the project.
 
 ## Your own version
 
-You may change and share your own version, also in commercial work, as the license says. The name "ColdCut" is not licensed beyond section 6 of the license, so give a modified version a name of its own and say what you changed.
+You may change and share your own version, also in commercial work, as the [license](LICENSE) (Apache License, Version 2.0) says. The name "ColdCut" is not licensed beyond section 6 of the license, so give a modified version a name of its own and say what you changed.

@@ -172,12 +172,11 @@ ColdCut keeps a ledger of numbers, fixed words (token counts, times, the reason 
 
 ## Contributing
 
-This is a one-person, open source project, and contributions are welcome under the same license (Apache-2.0). There is **no support**, and no promise of replies, fixes, release dates or that a pull request is answered or merged. The project takes no money: no sponsorship, no paid support. [CONTRIBUTING.md](CONTRIBUTING.md) says what to include in a report, how to send a change and what to leave out (anything private). The [Code of Conduct](CODE_OF_CONDUCT.md) applies.
+This is a one-person, open source project. Bug reports, test reports and ideas are welcome as issues, but code is not taken in through pull requests: every change is written within the project itself. There is **no support**, and no promise of replies, fixes or release dates. The project takes no money: no sponsorship, no paid support. [CONTRIBUTING.md](CONTRIBUTING.md) says what to include in a report and what to leave out (anything private). The [Code of Conduct](CODE_OF_CONDUCT.md) applies.
 
 - [Report a bug](https://github.com/Sebastian141592/ColdCut/issues/new?template=bug_report.yml) or [suggest a change](https://github.com/Sebastian141592/ColdCut/issues/new?template=feature_request.yml) with the issue forms, or look through the [GitHub issues](https://github.com/Sebastian141592/ColdCut/issues).
-- Looking for a small place to start? See the issues labelled [good first issue](https://github.com/Sebastian141592/ColdCut/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). There may be none open.
+- ColdCut has only been tried on macOS. A report from Windows or Linux helps a lot, also when everything works.
 - A problem that could affect someone's security: [SECURITY.md](SECURITY.md). Report it privately, not in a public issue.
-- Sending a pull request: start from the [pull request template](.github/pull_request_template.md).
 
 ## Not affiliated with Anthropic
 
